@@ -1628,10 +1628,11 @@ body.cursor-hover #cursor-dot {
   gap: 1rem;
 }
 
-/* Bottom row: 2 wider cards */
+/* Bottom row: 3 cards, same width as the top row */
 .who-card:nth-child(4),
-.who-card:nth-child(5) {
-  grid-column: span 3;
+.who-card:nth-child(5),
+.who-card:nth-child(6) {
+  grid-column: span 2;
 }
 
 .who-card:last-child {
@@ -1655,7 +1656,8 @@ body.cursor-hover #cursor-dot {
   padding-left: 0;
 }
 
-.who-card:nth-child(5) {
+.who-card:nth-child(5),
+.who-card:nth-child(6) {
   border-top: 1px solid var(--border);
 }
 
@@ -3017,6 +3019,13 @@ body.cursor-hover #cursor-dot {
       <h3 class="who-card-title">The Hospitality Group</h3>
       <p class="who-card-situation">You have the brand, multiple locations, chefs, and staff in place. The operation runs. What&#8217;s missing is the master culinary vision &#8212; the creative intelligence that ties it all together and gives your food program the same distinction as everything else you&#8217;ve built.</p>
       <p class="who-card-offer">We bring the creative direction and culinary intelligence — without disrupting what already works.</p>
+    </div>
+
+    <div class="who-card reveal reveal-delay-4">
+      <div class="who-card-num">06</div>
+      <h3 class="who-card-title">Owners &amp; Investors</h3>
+      <p class="who-card-situation">You own the venue or the investment, but not the day-to-day.</p>
+      <p class="who-card-offer">We oversee operators, track performance and protect the value of your asset.</p>
     </div>
 
   </div>
