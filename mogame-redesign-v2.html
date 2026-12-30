@@ -2268,27 +2268,6 @@ body.cursor-hover #cursor-dot {
   margin: 0;
 }
 
-.cta-pathway-link {
-  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.9);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.3);
-  padding-bottom: 2px;
-  align-self: center;
-  position: relative;
-  transition: color 0.3s, border-color 0.3s;
-}
-.cta-pathway-link::after { content: ''; position: absolute; inset: -14px -10px; } /* 44px tap area */
-
-.cta-pathway-link:hover {
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
 /* CONTACT FORM: dark panel inside the terracotta section */
 .contact-panel {
   position: relative;
@@ -3814,19 +3793,16 @@ body.cursor-hover #cursor-dot {
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re a brand with a food brief</div>
       <p class="cta-pathway-desc">Culinary direction, formats or activations, with a partner who has actually run the operation.</p>
-      <a href="#contact-form" data-iam="Brand" class="cta-pathway-link">Brand brief &rarr;</a>
     </div>
 
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re an agency or event partner</div>
       <p class="cta-pathway-desc">You hold the contract and the event. We handle concept, sourcing and delivery.</p>
-      <a href="#contact-form" data-iam="Agency or event partner" class="cta-pathway-link">Agency partnership &rarr;</a>
     </div>
 
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re evaluating an investment</div>
       <p class="cta-pathway-desc">You&#8217;re looking at an F&amp;B asset or venture and need an expert operating view.</p>
-      <a href="#contact-form" data-iam="Owner or investor" class="cta-pathway-link">Investor briefing &rarr;</a>
     </div>
 
   </div>
@@ -3947,10 +3923,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Links to the contact form: preselect "I am a..." and focus Name (the handler above does the scrolling)
+// Links to the contact form: focus Name (the handler above does the scrolling)
 document.querySelectorAll('a[href="#contact-form"]').forEach(link => {
   link.addEventListener('click', () => {
-    if (link.dataset.iam) document.getElementById('cf-type').value = link.dataset.iam;
     document.getElementById('cf-name').focus({ preventScroll: true });
   });
 });
