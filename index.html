@@ -2243,12 +2243,12 @@ body.cursor-hover #cursor-dot {
 }
 
 .cta-pathway {
-  padding: 2.5rem;
+  padding: 1.5rem 1.25rem;
   border-right: 1px solid rgba(255,255,255,0.15);
   border-bottom: 1px solid rgba(255,255,255,0.15);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
 .cta-pathway-label {
@@ -2262,7 +2262,7 @@ body.cursor-hover #cursor-dot {
 
 .cta-pathway-desc {
   font-size: 0.83rem;
-  line-height: 1.8;
+  line-height: 1.6;
   color: rgba(255,255,255,0.55);
   flex: 1;
   margin: 0;
@@ -2278,9 +2278,11 @@ body.cursor-hover #cursor-dot {
   text-decoration: none;
   border-bottom: 1px solid rgba(255,255,255,0.3);
   padding-bottom: 2px;
-  align-self: flex-start;
+  align-self: center;
+  position: relative;
   transition: color 0.3s, border-color 0.3s;
 }
+.cta-pathway-link::after { content: ''; position: absolute; inset: -14px -10px; } /* 44px tap area */
 
 .cta-pathway-link:hover {
   color: #ffffff;
@@ -2296,7 +2298,7 @@ body.cursor-hover #cursor-dot {
   background: var(--bg-secondary);
   text-align: left;
 }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; scroll-margin-top: 160px; /* clears the fixed nav */ }
 .contact-field { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
 .contact-field-full { grid-column: 1 / -1; }
 .contact-field label {
@@ -2365,7 +2367,7 @@ body.cursor-hover #cursor-dot {
 .contact-note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--cream-soft); }
 @media (max-width: 768px) {
   .contact-panel { margin-top: 3rem; padding: 2rem 1.25rem; }
-  .contact-form { grid-template-columns: 1fr; gap: 1.3rem; }
+  .contact-form { grid-template-columns: 1fr; gap: 1.3rem; scroll-margin-top: 80px; }
   .contact-actions { flex-direction: column; align-items: stretch; text-align: center; gap: 0.8rem; }
   .contact-submit { width: 100%; padding: 1rem; letter-spacing: 0.16em; }
 }
@@ -2528,7 +2530,7 @@ body.cursor-hover #cursor-dot {
     max-width: 100%;
   }
   .cta-pathway {
-    padding: 2rem 0;
+    padding: 1.3rem 0;
     border-right: none;
     border-left: none;
   }
@@ -3096,7 +3098,7 @@ body.cursor-hover #cursor-dot {
         <li><a href="#partners">Partners</a></li>
       </ul>
     </li>
-    <li><a href="#contact" class="nav-cta">Bring Us In</a></li>
+    <li><a href="#contact-form" class="nav-cta">Bring Us In</a></li>
   </ul>
   <div class="hamburger" id="hamburger" onclick="toggleNav()">
     <span></span><span></span><span></span>
@@ -3113,7 +3115,7 @@ body.cursor-hover #cursor-dot {
     <div class="hero-right">
       <p class="hero-desc">Culinary direction, format creation, activations and asset oversight, from a team that still runs venues every day. One partner from the first idea to the last cover.</p>
       <div class="hero-buttons">
-        <a href="#contact" class="btn-primary">Start the Conversation</a>
+        <a href="#contact-form" class="btn-primary">Start the Conversation</a>
         <a href="#who-we-work-with" class="btn-secondary">Who We Work With →</a>
       </div>
     </div>
@@ -3811,26 +3813,26 @@ body.cursor-hover #cursor-dot {
 
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re a brand with a food brief</div>
-      <p class="cta-pathway-desc">Culinary direction, market representation, format creation, or activation. You need a partner who has actually run the operation.</p>
-      <a href="mailto:info@mogameinc.com" class="cta-pathway-link">Start the conversation &rarr;</a>
+      <p class="cta-pathway-desc">Culinary direction, formats or activations, with a partner who has actually run the operation.</p>
+      <a href="#contact-form" data-iam="Brand" class="cta-pathway-link">Brand brief &rarr;</a>
     </div>
 
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re an agency or event partner</div>
-      <p class="cta-pathway-desc">You have the brand contract and the event mandate. You need a culinary partner upstream &#8212; concept, vision, sourcing &#8212; so you never start from zero again.</p>
-      <a href="mailto:info@mogameinc.com" class="cta-pathway-link">Tell us what you&#8217;re building &rarr;</a>
+      <p class="cta-pathway-desc">You hold the contract and the event. We handle concept, sourcing and delivery.</p>
+      <a href="#contact-form" data-iam="Agency or event partner" class="cta-pathway-link">Agency partnership &rarr;</a>
     </div>
 
     <div class="cta-pathway">
       <div class="cta-pathway-label">You&#8217;re evaluating an investment</div>
-      <p class="cta-pathway-desc">You&#8217;re looking at an F&amp;B asset and need expert operational perspective, or you&#8217;re backing a venture that needs a serious build partner.</p>
-      <a href="mailto:info@mogameinc.com" class="cta-pathway-link">Request a briefing &rarr;</a>
+      <p class="cta-pathway-desc">You&#8217;re looking at an F&amp;B asset or venture and need an expert operating view.</p>
+      <a href="#contact-form" data-iam="Owner or investor" class="cta-pathway-link">Investor briefing &rarr;</a>
     </div>
 
   </div>
 
   <div class="contact-panel">
-    <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+    <form id="contact-form" class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
       <input type="hidden" name="form-name" value="contact" />
       <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
       <div class="contact-note">Fields marked <span class="contact-req">*</span> are required.</div>
@@ -3861,7 +3863,7 @@ body.cursor-hover #cursor-dot {
         <textarea id="cf-message" name="message" rows="5"></textarea>
       </div>
       <div class="contact-actions">
-        <button type="submit" class="contact-submit">Start the Conversation</button>
+        <button type="submit" class="contact-submit">Send message</button>
         <div class="contact-alt">Prefer email? <a href="mailto:info@mogameinc.com">info@mogameinc.com</a></div>
       </div>
     </form>
@@ -3942,6 +3944,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  });
+});
+
+// Links to the contact form: preselect "I am a..." and focus Name (the handler above does the scrolling)
+document.querySelectorAll('a[href="#contact-form"]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.dataset.iam) document.getElementById('cf-type').value = link.dataset.iam;
+    document.getElementById('cf-name').focus({ preventScroll: true });
   });
 });
 
