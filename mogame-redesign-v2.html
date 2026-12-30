@@ -3135,7 +3135,7 @@ body.cursor-hover #cursor-dot {
       <div class="brand-card-body">
         <h3>PepsiCo &mdash; Doritos Loaded F1</h3>
         <p>Culinary Operations Lead for the Doritos Loaded food activation across 13 Formula 1 races in 2026, from the European summer swing through the Americas and Abu Dhabi. Menu and sourcing strategy, SOPs, kitchen layouts, on-site team leadership and live sales tracking, run as a repeatable food-trailer format. The season validated the product in every market and proved the trailer-plus-SOP model, now the base for 2027.</p>
-        <div class="brand-card-stat">13 races &middot; Europe, Americas &amp; Middle East &middot; 2026</div>
+        <div class="brand-card-stat">20k+ units sold &middot; 13 races &middot; Europe, Americas &amp; Middle East &middot; 2026</div>
         <div class="brand-card-stat" style="margin-top:0.5rem; font-size:0.72rem; color:#f0f0f0;">Format validated &mdash; scaling into 2027</div>
       </div>
     </div>
@@ -4030,8 +4030,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   gsap.from('.hero-desc', {
     opacity: 0, y: 40, duration: 0.9, ease: 'power3.out', delay: 0.7
   });
-  gsap.from('.hero-buttons .btn-primary, .hero-buttons .btn-secondary', {
-    opacity: 0, y: 20, duration: 0.7, ease: 'power3.out', stagger: 0.12, delay: 0.9
+  /* fromTo, not from: the buttons' CSS "transition: all" made from() record 0 as the end opacity */
+  gsap.fromTo('.hero-buttons .btn-primary, .hero-buttons .btn-secondary', { opacity: 0, y: 20 }, {
+    opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12, delay: 0.9, clearProps: 'all'
   });
 
   /* ── ABOUT ───────────────────────────────────────────────────────────────── */
